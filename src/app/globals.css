@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-gold: #d4af37;
+  --color-gold-light: #f9e29f;
+  --color-gold-dark: #aa8a2a;
+  
+  --color-bg-dark: #0a0a0a;
+  --color-bg-card: #151515;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-float: float 3s ease-in-out infinite;
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
   }
+}
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ffffff;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+.glass-nav {
+  @apply bg-black/60 backdrop-blur-md border-b border-white/10;
+}
+
+.gold-gradient {
+  background: linear-gradient(to right, #aa8a2a, #d4af37, #f9e29f, #d4af37, #aa8a2a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-border {
+  @apply border border-gold/30 hover:border-gold/60 transition-colors duration-300;
+}
+
+.luxury-card {
+  @apply bg-bg-card border border-white/5 hover:border-gold/30 transition-all duration-500 rounded-xl overflow-hidden;
 }
